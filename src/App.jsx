@@ -4,7 +4,9 @@ function App() {
 
   return (
     <>
-      <h1>Hello</h1>
+      <nav className='navbar'>
+        <h1>memo</h1>
+      </nav>
     </>
   )
 }
