@@ -19,17 +19,17 @@ body {
 }
 
 .memoContainer {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(35vh, 1fr));
+  justify-content: center;
+  gap: 5vh;
   padding: 4vh;
 }
 
 .newMemoButton {
   background-color: inherit;
   border: 1px solid black;
-  width: 34.2vh;
-  height: 34.2vh;
-  margin: 1vh;
+  min-height: 10vh;
   transition-duration: 0.2s;
 }
 
@@ -42,20 +42,17 @@ body {
 }
 
 .memo {
-  display: flex;
-  flex-direction: column;
   border: solid black;
   border-width: 1px 0;
-  width: 30vh;
-  height: 30vh;
-  padding: 2vh;
-  margin: 1vh;
+  height: 35vh;
+  padding: 2vh 0;
 }
 
 h2 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  padding-bottom: 15px;
 }
 
 p {
