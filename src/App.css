@@ -20,8 +20,7 @@ body {
 
 .memoContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(35vh, 1fr));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(37vh, max-content));
   gap: 5vh;
   padding: 4vh;
 }
@@ -30,6 +29,7 @@ body {
   background-color: inherit;
   border: 1px solid black;
   min-height: 10vh;
+  max-width: 60vh;
   transition-duration: 0.2s;
 }
 
@@ -45,6 +45,7 @@ body {
   border: solid black;
   border-width: 1px 0;
   height: 35vh;
+  max-width: 60vh;
   padding: 2vh 0;
 }
 
