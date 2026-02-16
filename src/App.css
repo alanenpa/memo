@@ -41,12 +41,21 @@ body {
   background-color: rgb(220, 220, 220);
 }
 
+.memoWrapper {
+  padding: 1vh;
+}
+
+.memoWrapper:hover {
+  background-color: rgb(207, 207, 207);
+  cursor: pointer;
+}
+
 .memo {
   border: solid black;
   border-width: 1px 0;
   height: 35vh;
   max-width: 60vh;
-  padding: 2vh 0;
+  padding: 1vh 0;
 }
 
 h2 {

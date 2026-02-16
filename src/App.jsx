@@ -64,11 +64,13 @@ function App() {
       </nav>
 
       <div className='memoContainer'>
-        <button className='newMemoButton'>+</button>
+        {/* <button className='newMemoButton'>+</button> */}
         {items.map((memo) => (
-          <div className='memo'>
-            <h2>{memo.title}</h2>
-            <p>{memo.body}</p>
+          <div className='memoWrapper'>
+            <div className='memo'>
+              <h2>{memo.title}</h2>
+              <p>{memo.body}</p>
+            </div>
           </div>
         ))}
       </div>
