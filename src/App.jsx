@@ -6,9 +6,10 @@ import items from './items'
 import NewMemoModal from './NewMemoModal'
 
 function App() {
-  const [activeMemo, setActiveMemo] = useState(null)
-  const [newMemo, setNewMemo] = useState(false)
   const [memos, setMemos] = useState(items)
+  const [modal, setModal] = useState(null) // "new" | "view" | null
+
+  const closeModal = () => setModal(null)
 
   return (
     <>
@@ -16,9 +17,9 @@ function App() {
         <h1>memo</h1>
       </nav>
       <div className='memoContainer'>
-        <button className='newMemoButton' onClick={() => setNewMemo(true)}>+</button>
+        <button className='newMemoButton' onClick={() => setModal({ type: "new" })}>+</button>
         {memos.map((memo) => (
-          <div key={memo.id} className='memoWrapper' onClick={() => setActiveMemo(memo)}>
+          <div key={memo.id} className='memoWrapper' onClick={() => setModal({ type: "view", memo })}>
             <div className='memo'>
               <h2>{memo.title}</h2>
               <p className='memoBody'>{memo.body}</p>
@@ -27,18 +28,18 @@ function App() {
         ))}
       </div>
       <NewMemoModal
-        isOpen={newMemo}
-        onClose={() => setNewMemo(false)}
+        isOpen={modal?.type === 'new'}
+        onClose={closeModal}
         onAddMemo={(memo) => setMemos(prev => [memo, ...prev])}
       />
       <Modal
-        isOpen={!!activeMemo}
-        onClose={() => setActiveMemo(null)}
+        isOpen={modal?.type === 'view'}
+        onClose={closeModal}
       >
-        {activeMemo && (
+        {modal?.type === 'view' && (
           <>
-            <h2>{activeMemo.title}</h2>
-            <p>{activeMemo.body}</p>
+            <h2>{modal.memo.title}</h2>
+            <p>{modal.memo.body}</p>
           </>
         )}
       </Modal>
