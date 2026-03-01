@@ -8,6 +8,7 @@ import NewMemoModal from './NewMemoModal'
 function App() {
   const [activeMemo, setActiveMemo] = useState(null)
   const [newMemo, setNewMemo] = useState(false)
+  const [memos, setMemos] = useState(items)
 
   return (
     <>
@@ -16,7 +17,7 @@ function App() {
       </nav>
       <div className='memoContainer'>
         <button className='newMemoButton' onClick={() => setNewMemo(true)}>+</button>
-        {items.map((memo) => (
+        {memos.map((memo) => (
           <div key={memo.id} className='memoWrapper' onClick={() => setActiveMemo(memo)}>
             <div className='memo'>
               <h2>{memo.title}</h2>
@@ -25,7 +26,11 @@ function App() {
           </div>
         ))}
       </div>
-      <NewMemoModal isOpen={newMemo} onClose={() => setNewMemo(false)}/>
+      <NewMemoModal
+        isOpen={newMemo}
+        onClose={() => setNewMemo(false)}
+        onAddMemo={(memo) => setMemos(prev => [memo, ...prev])}
+      />
       <Modal
         isOpen={!!activeMemo}
         onClose={() => setActiveMemo(null)}

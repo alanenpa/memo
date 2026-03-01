@@ -1,8 +1,7 @@
 import { useState } from "react"
-import items from "./items"
 import Modal from "./Modal"
 
-const NewMemoModal = ({ isOpen, onClose }) => {
+const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
 
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
@@ -15,7 +14,7 @@ const NewMemoModal = ({ isOpen, onClose }) => {
       title: title,
       body: body
     }
-    items.unshift(newItem)
+    onAddMemo(newItem)
 
     setTitle('')
     setBody('')

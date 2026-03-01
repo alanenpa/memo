@@ -1,4 +1,4 @@
-let items = [
+const items = [
   {
     id: 1,
     title: 'Some hard-coded header',
