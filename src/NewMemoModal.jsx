@@ -1,5 +1,6 @@
-import { useState } from "react"
-import Modal from "./Modal"
+import { useState } from 'react'
+import './NewMemoModal.css'
+import Modal from './Modal'
 
 const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
 

@@ -23,7 +23,8 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': 0,
+      'no-unused-vars': 'off',
+      'quotes': ['error', 'single']
     },
   },
 ])

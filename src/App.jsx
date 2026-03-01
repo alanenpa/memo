@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import './App.css'
-import Modal from './Modal'
-import './NewMemoModal.css'
 import items from './items'
+import Modal from './Modal'
 import NewMemoModal from './NewMemoModal'
 
 function App() {
   const [memos, setMemos] = useState(items)
-  const [modal, setModal] = useState(null) // "new" | "view" | null
+  const [modal, setModal] = useState(null)
 
   const closeModal = () => setModal(null)
 
@@ -17,9 +16,9 @@ function App() {
         <h1>memo</h1>
       </nav>
       <div className='memoContainer'>
-        <button className='newMemoButton' onClick={() => setModal({ type: "new" })}>+</button>
+        <button className='newMemoButton' onClick={() => setModal({ type: 'new' })}>+</button>
         {memos.map((memo) => (
-          <div key={memo.id} className='memoWrapper' onClick={() => setModal({ type: "view", memo })}>
+          <div key={memo.id} className='memoWrapper' onClick={() => setModal({ type: 'view', memo })}>
             <div className='memo'>
               <h2>{memo.title}</h2>
               <p className='memoBody'>{memo.body}</p>
