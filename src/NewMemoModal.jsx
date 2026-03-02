@@ -1,11 +1,18 @@
 import { useState } from 'react'
 import './NewMemoModal.css'
 import Modal from './Modal'
+import TextareaAutosize from 'react-textarea-autosize'
 
 const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
 
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
+
+  const handleClose = () => {
+    setTitle('')
+    setBody('')
+    onClose()
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -16,35 +23,32 @@ const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
       body: body
     }
     onAddMemo(newItem)
-
-    setTitle('')
-    setBody('')
-    onClose()
+    handleClose()
   }
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
     >
       <form className='modalNewMemo' onSubmit={handleSubmit}>
         <div>
           <p className='newMemoFormHeader'>Title</p>
-          <textarea
+          <TextareaAutosize
             className='newMemoTextarea title'
             rows={1}
             value={title}
             onChange={e => setTitle(e.target.value)}
-          ></textarea>
+          />
         </div>
         <div>
           <p className='newMemoFormHeader'>Body</p>
-          <textarea
+          <TextareaAutosize
             className='newMemoTextarea'
             rows={1}
             value={body}
             onChange={e => setBody(e.target.value)}
-          ></textarea>
+          />
         </div>
         <button type='submit'>submit</button>
       </form>
