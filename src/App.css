@@ -59,7 +59,7 @@ body {
   padding: 1vh 0;
 }
 
-h2 {
+.memoTitle {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -2,15 +2,15 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import './Modal.css'
 
-const Modal = ({ isOpen, onClose, children }) => {
+const Modal = ({ isOpen, onClose, onDelete, children }) => {
   useEffect(() => {
     if (!isOpen) return
 
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-  
+
     document.body.style.overflow = 'hidden'
     document.body.style.paddingRight = `${scrollbarWidth}px`
-    
+
     return () => {
       document.body.style.overflow = 'auto'
       document.body.style.paddingRight = 0
@@ -22,8 +22,11 @@ const Modal = ({ isOpen, onClose, children }) => {
   return createPortal(
     <div className='modalBackground' onClick={onClose}>
       <div className='modalContent' onClick={(e) => e.stopPropagation()}>
-        <button className="modalCloseButton" onClick={onClose}>×</button>
+        <button className='modalCloseButton' onClick={onClose}>×</button>
         {children}
+        {onDelete &&
+          <button className='modalDeleteButton' onClick={onDelete}>delete</button>
+        }
       </div>
     </div>,
     document.body

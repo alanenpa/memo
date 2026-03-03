@@ -10,6 +10,11 @@ function App() {
 
   const closeModal = () => setModal(null)
 
+  const deleteMemo = () => {
+    setMemos(memos.filter(m => m.id !== modal.memo.id))
+    closeModal()
+  }
+
   return (
     <>
       <nav className='navbar'>
@@ -20,7 +25,7 @@ function App() {
         {memos.map((memo) => (
           <div key={memo.id} className='memoWrapper' onClick={() => setModal({ type: 'view', memo })}>
             <div className='memo'>
-              <h2>{memo.title}</h2>
+              <h2 className='memoTitle'>{memo.title}</h2>
               <p className='memoBody'>{memo.body}</p>
             </div>
           </div>
@@ -34,11 +39,12 @@ function App() {
       <Modal
         isOpen={modal?.type === 'view'}
         onClose={closeModal}
+        onDelete={deleteMemo}
       >
         {modal?.type === 'view' && (
           <>
-            <h2>{modal.memo.title}</h2>
-            <p>{modal.memo.body}</p>
+            <h2 className='modalTitle'>{modal.memo.title}</h2>
+            <p className='modalBody'>{modal.memo.body}</p>
           </>
         )}
       </Modal>
