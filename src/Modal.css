@@ -36,3 +36,11 @@
   margin: 30px 0;
   margin-bottom: 40px;
 }
+
+.modalActions {
+  margin-top: 25px;
+}
+
+.modalActions > button {
+  margin-right: 10px;
+}

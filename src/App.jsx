@@ -11,7 +11,7 @@ function App() {
   const closeModal = () => setModal(null)
 
   const deleteMemo = () => {
-    setMemos(memos.filter(m => m.id !== modal.memo.id))
+    setMemos(prev => prev.filter(m => m.id !== modal.memo.id))
     closeModal()
   }
 
@@ -37,14 +37,36 @@ function App() {
         onAddMemo={(memo) => setMemos(prev => [memo, ...prev])}
       />
       <Modal
-        isOpen={modal?.type === 'view'}
-        onClose={closeModal}
-        onDelete={deleteMemo}
+        isOpen={modal?.type === 'view' || modal?.type === 'confirmDelete'}
+        onClose={modal?.type === 'confirmDelete' ? undefined : closeModal}
+        onDelete={
+          modal?.type === 'view'
+            ? () => setModal({ type: 'confirmDelete', memo: modal.memo })
+            : deleteMemo
+        }
+        showDelete={modal?.type === 'view'}
       >
         {modal?.type === 'view' && (
           <>
             <h2 className='modalTitle'>{modal.memo.title}</h2>
             <p className='modalBody'>{modal.memo.body}</p>
+          </>
+        )}
+        {modal?.type === 'confirmDelete' && (
+          <>
+            <h2>Delete memo?</h2>
+            <p>This action cannot be undone.</p>
+
+            <div className='modalActions'>
+              <button onClick={() =>
+                setModal({ type: 'view', memo: modal.memo })
+              }>
+                Cancel
+              </button>
+              <button onClick={deleteMemo}>
+                Confirm delete
+              </button>
+            </div>
           </>
         )}
       </Modal>

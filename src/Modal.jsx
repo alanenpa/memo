@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import './Modal.css'
 
-const Modal = ({ isOpen, onClose, onDelete, children }) => {
+const Modal = ({ isOpen, onClose, onDelete, showDelete, children }) => {
   useEffect(() => {
     if (!isOpen) return
 
@@ -24,8 +24,8 @@ const Modal = ({ isOpen, onClose, onDelete, children }) => {
       <div className='modalContent' onClick={(e) => e.stopPropagation()}>
         <button className='modalCloseButton' onClick={onClose}>×</button>
         {children}
-        {onDelete &&
-          <button className='modalDeleteButton' onClick={onDelete}>delete</button>
+        {onDelete && showDelete &&
+          <button className='modalActions' onClick={onDelete}>delete</button>
         }
       </div>
     </div>,
