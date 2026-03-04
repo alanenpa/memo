@@ -1,12 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './NewMemoModal.css'
 import Modal from './Modal'
 import TextareaAutosize from 'react-textarea-autosize'
 
-const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
-
+const NewMemoModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
+
+  useEffect(() => {
+    if (initialMemo) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setTitle(initialMemo.title)
+      setBody(initialMemo.body)
+    } else {
+      setTitle('')
+      setBody('')
+    }
+  }, [initialMemo, isOpen])
 
   const handleClose = () => {
     setTitle('')
@@ -17,13 +27,17 @@ const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const newItem = {
-      id: Math.floor(Math.random() * 1000),
-      title: title,
-      body: body
+    if (initialMemo && onSave) {
+      onSave({ ...initialMemo, title, body })
+    } else {
+      const newItem = {
+        id: Math.floor(Math.random() * 1000),
+        title: title,
+        body: body
+      }
+      onAddMemo(newItem)
+      handleClose()
     }
-    onAddMemo(newItem)
-    handleClose()
   }
 
   return (
@@ -50,7 +64,7 @@ const NewMemoModal = ({ isOpen, onClose, onAddMemo }) => {
             onChange={e => setBody(e.target.value)}
           />
         </div>
-        <button type='submit'>submit</button>
+        <button type='submit'>{initialMemo ? 'save' : 'submit'}</button>
       </form>
     </Modal>
   )

@@ -6,7 +6,7 @@ import NewMemoModal from './NewMemoModal'
 
 function App() {
   const [memos, setMemos] = useState(items)
-  const [modal, setModal] = useState(null)
+  const [modal, setModal] = useState(null) // 'new' || 'view' || 'confirmDelete'
 
   const closeModal = () => setModal(null)
 
@@ -32,9 +32,14 @@ function App() {
         ))}
       </div>
       <NewMemoModal
-        isOpen={modal?.type === 'new'}
+        isOpen={modal?.type === 'new' || modal?.type === 'edit'}
         onClose={closeModal}
+        initialMemo={modal?.type === 'edit' ? modal.memo : null}
         onAddMemo={(memo) => setMemos(prev => [memo, ...prev])}
+        onSave={(updatedMemo) => {
+          setMemos(prev => prev.map(m => m.id === updatedMemo.id ? updatedMemo : m))
+          setModal({ type: 'view', memo: updatedMemo })
+        }}
       />
       <Modal
         isOpen={modal?.type === 'view' || modal?.type === 'confirmDelete'}
@@ -50,6 +55,10 @@ function App() {
           <>
             <h2 className='modalTitle'>{modal.memo.title}</h2>
             <p className='modalBody'>{modal.memo.body}</p>
+
+            <button onClick={() => setModal({ type: 'edit', memo: modal.memo })}>
+              edit
+            </button>
           </>
         )}
         {modal?.type === 'confirmDelete' && (
@@ -61,10 +70,10 @@ function App() {
               <button onClick={() =>
                 setModal({ type: 'view', memo: modal.memo })
               }>
-                Cancel
+                cancel
               </button>
               <button onClick={deleteMemo}>
-                Confirm delete
+                confirm delete
               </button>
             </div>
           </>
