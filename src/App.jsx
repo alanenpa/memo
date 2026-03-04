@@ -44,21 +44,20 @@ function App() {
       <Modal
         isOpen={modal?.type === 'view' || modal?.type === 'confirmDelete'}
         onClose={modal?.type === 'confirmDelete' ? undefined : closeModal}
-        onDelete={
-          modal?.type === 'view'
-            ? () => setModal({ type: 'confirmDelete', memo: modal.memo })
-            : deleteMemo
-        }
-        showDelete={modal?.type === 'view'}
       >
         {modal?.type === 'view' && (
           <>
             <h2 className='modalTitle'>{modal.memo.title}</h2>
             <p className='modalBody'>{modal.memo.body}</p>
 
-            <button onClick={() => setModal({ type: 'edit', memo: modal.memo })}>
-              edit
-            </button>
+            <div className='modalActions'>
+              <button onClick={() => setModal({ type: 'edit', memo: modal.memo })}>
+                edit
+              </button>
+              <button onClick={() => setModal({ type: 'confirmDelete', memo: modal.memo })}>
+                delete
+              </button>
+            </div>
           </>
         )}
         {modal?.type === 'confirmDelete' && (
