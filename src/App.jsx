@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import items from './items'
 import Modal from './Modal'
-import NewMemoModal from './NewMemoModal'
+import MemoFormModal from './MemoFormModal'
 
 function App() {
   const [memos, setMemos] = useState(items)
@@ -31,7 +31,7 @@ function App() {
           </div>
         ))}
       </div>
-      <NewMemoModal
+      <MemoFormModal
         isOpen={modal?.type === 'new' || modal?.type === 'edit'}
         onClose={closeModal}
         initialMemo={modal?.type === 'edit' ? modal.memo : null}
@@ -66,9 +66,7 @@ function App() {
             <p>This action cannot be undone.</p>
 
             <div className='modalActions'>
-              <button onClick={() =>
-                setModal({ type: 'view', memo: modal.memo })
-              }>
+              <button onClick={() => setModal({ type: 'view', memo: modal.memo })}>
                 cancel
               </button>
               <button onClick={deleteMemo}>

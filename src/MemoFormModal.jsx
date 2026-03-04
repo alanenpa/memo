@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import './NewMemoModal.css'
+import './MemoFormModal.css'
 import Modal from './Modal'
 import TextareaAutosize from 'react-textarea-autosize'
 
-const NewMemoModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
+const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
 
@@ -70,4 +70,4 @@ const NewMemoModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
   )
 }
 
-export default NewMemoModal
+export default MemoFormModal
