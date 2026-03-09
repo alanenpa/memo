@@ -20,16 +20,17 @@ body {
 
 .memoContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(37vh, max-content));
-  gap: 5vh;
-  padding: 4vh;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3.5vw;
+  padding: 2vw;
+  justify-items: center;
 }
 
 .newMemoButton {
   background-color: inherit;
   border: 1px solid black;
-  min-height: 10vh;
-  max-width: 60vh;
+  width: 337.7px;
+  min-height: 12vh;
   margin: 1vh;
   transition-duration: 0.2s;
 }
@@ -44,6 +45,7 @@ body {
 
 .memoWrapper {
   padding: 1vh;
+  width: 100%;
 }
 
 .memoWrapper:hover {
@@ -54,9 +56,15 @@ body {
 .memo {
   border: solid black;
   border-width: 1px 0;
-  height: 35vh;
-  max-width: 60vh;
+  height: 40vh;
   padding: 1vh 0;
+}
+
+@media (max-width: 600px) {
+  .memo {
+    height: 35vh;
+    transition: 1s;
+  }
 }
 
 .memoTitle {
