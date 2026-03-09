@@ -45,20 +45,20 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
       isOpen={isOpen}
       onClose={handleClose}
     >
-      <form className='modalNewMemo' onSubmit={handleSubmit}>
+      <form className='memoForm' onSubmit={handleSubmit}>
         <div>
-          <p className='newMemoFormHeader'>Title</p>
+          <p className='memoFormHeader'>Title</p>
           <TextareaAutosize
-            className='newMemoTextarea title'
+            className='memoFormTextarea title'
             rows={1}
             value={title}
             onChange={e => setTitle(e.target.value)}
           />
         </div>
         <div>
-          <p className='newMemoFormHeader'>Body</p>
+          <p className='memoFormHeader'>Body</p>
           <TextareaAutosize
-            className='newMemoTextarea'
+            className='memoFormTextarea'
             rows={1}
             value={body}
             onChange={e => setBody(e.target.value)}
