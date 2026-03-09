@@ -29,8 +29,9 @@ body {
 .newMemoButton {
   background-color: inherit;
   border: 1px solid black;
-  width: 337.7px;
   min-height: 12vh;
+  min-width: 300px;
+  width: 100%;
   margin: 1vh;
   transition-duration: 0.2s;
 }
