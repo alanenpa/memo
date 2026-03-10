@@ -7,15 +7,16 @@ body {
   margin: 0;
 }
 
-.navbar * {
+.navbar {
   border-bottom: 1px solid;
   border-color: black;
-  color: white;
   display: flex;
   align-items: center;
+  gap: 2vw;
   margin: 0;
   padding: 3vh;
   height: 6vh;
+  font-size: 1.2rem;
 }
 
 .memoContainer {

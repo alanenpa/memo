@@ -1,10 +1,22 @@
+import { Link, Route, Routes } from 'react-router'
 import NotesPage from './NotesPage'
+import LoginForm from './LoginForm'
 
 function App() {
-
   return (
     <>
-      <NotesPage />
+      <nav className='navbar'>
+        <Link to='/' style={{ textDecoration: 'none', color: 'white' }}>
+          <b>memo</b>
+        </Link>
+        <Link to='/login' style={{ textDecoration: 'none', color: 'white' }}>
+          <b>login</b>
+        </Link>
+      </nav>
+      <Routes>
+        <Route path='/' element={<NotesPage />} />
+        <Route path='/login' element={<LoginForm />} />
+      </Routes>
     </>
   )
 }

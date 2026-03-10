@@ -17,9 +17,6 @@ const NotesPage = () => {
 
   return (
     <>
-      <nav className='navbar'>
-        <h1>memo</h1>
-      </nav>
       <div className='memoContainer'>
         <button className='newMemoButton' onClick={() => setModal({ type: 'new' })}>+</button>
         {memos.map((memo) => (
