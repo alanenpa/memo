@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import './NotesPage.css'
-import items from './items'
-import Modal from './Modal'
-import MemoFormModal from './MemoFormModal'
+import items from '../items'
+import Modal from '../components/Modal'
+import MemoFormModal from '../components/MemoFormModal'
 
 const NotesPage = () => {
     const [memos, setMemos] = useState(items)

@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from 'react-router'
-import NotesPage from './NotesPage'
-import LoginForm from './LoginForm'
+import NotesPage from './pages/NotesPage'
+import LoginForm from './pages/LoginForm'
 import './App.css'
 
 function App() {
