@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './App.css'
+import './NotesPage.css'
 import items from './items'
 import Modal from './Modal'
 import MemoFormModal from './MemoFormModal'

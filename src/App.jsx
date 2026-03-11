@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from 'react-router'
 import NotesPage from './NotesPage'
 import LoginForm from './LoginForm'
+import './App.css'
 
 function App() {
   return (
@@ -9,10 +10,11 @@ function App() {
         <Link to='/' style={{ textDecoration: 'none', color: 'white' }}>
           <b>memo</b>
         </Link>
-        <Link to='/login' style={{ textDecoration: 'none', color: 'white' }}>
+        <Link to='/login' style={{ textDecoration: 'none', color: 'whitesmoke' }}>
           <b>login</b>
         </Link>
       </nav>
+
       <Routes>
         <Route path='/' element={<NotesPage />} />
         <Route path='/login' element={<LoginForm />} />

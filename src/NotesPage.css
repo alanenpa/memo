@@ -1,0 +1,68 @@
+.memoContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3.5vw;
+  padding: 2vw;
+  justify-items: center;
+}
+
+.newMemoButton {
+  background-color: inherit;
+  border: 1px solid black;
+  min-height: 12vh;
+  min-width: 300px;
+  width: 100%;
+  margin: 1vh;
+  transition-duration: 0.2s;
+}
+
+.newMemoButton:hover {
+  background-color: rgb(200, 200, 200);
+}
+
+.newMemoButton:active {
+  background-color: rgb(220, 220, 220);
+}
+
+.memoWrapper {
+  padding: 1vh;
+  width: 100%;
+}
+
+.memoWrapper:hover {
+  background-color: rgb(207, 207, 207);
+  cursor: pointer;
+}
+
+.memo {
+  border: solid black;
+  border-width: 1px 0;
+  height: 40vh;
+  padding: 1vh 0;
+}
+
+@media (max-width: 600px) {
+  .memo {
+    height: 35vh;
+    transition: 1s;
+  }
+}
+
+.memoTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 15px;
+}
+
+.memoBody {
+  margin-block-end: 0;
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+  -webkit-box-orient: vertical;
+  text-align: justify;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
