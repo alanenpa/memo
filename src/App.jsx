@@ -1,6 +1,6 @@
 import { Link, Route, Routes } from 'react-router'
 import NotesPage from './pages/NotesPage'
-import LoginForm from './pages/LoginForm'
+import AuthPage from './pages/AuthPage'
 import './App.css'
 
 function App() {
@@ -17,7 +17,8 @@ function App() {
 
       <Routes>
         <Route path='/' element={<NotesPage />} />
-        <Route path='/login' element={<LoginForm />} />
+        <Route path='/login' element={<AuthPage mode='login' />} />
+        <Route path='/signup' element={<AuthPage mode='signup' />} />
       </Routes>
     </>
   )
