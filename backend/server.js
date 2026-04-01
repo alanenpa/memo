@@ -5,8 +5,8 @@ const PORT = 3000
 
 app.use(express.json())
 
-app.get('/', (req, res) => {
-  res.send('hello world')
+app.get('/api/', (req, res) => {
+  res.json({ message: 'hello world'})
 })
 
 app.listen(PORT, () => {
