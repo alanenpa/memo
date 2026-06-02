@@ -4,11 +4,6 @@ import AuthPage from './pages/AuthPage'
 import './App.css'
 
 function App() {
-
-  fetch('/api/')
-    .then(res => res.json())
-    .then(data => console.log(data))
-
   return (
     <>
       <nav className='navbar'>

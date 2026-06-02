@@ -1,12 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './NotesPage.css'
-import items from '../items'
 import Modal from '../components/Modal'
 import MemoFormModal from '../components/MemoFormModal'
+import api from '../api'
 
 const NotesPage = () => {
-    const [memos, setMemos] = useState(items)
+    const [memos, setMemos] = useState([])
     const [modal, setModal] = useState(null) // 'new' || 'view' || 'confirmDelete'
+
+    useEffect(() => {
+      api.get('/memos')
+      .then((res) => setMemos(res.data))
+    }, [])
   
     const closeModal = () => setModal(null)
   
