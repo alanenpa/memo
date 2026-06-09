@@ -3,17 +3,38 @@ import './NotesPage.css'
 import Modal from '../components/Modal'
 import MemoFormModal from '../components/MemoFormModal'
 import api from '../api'
+import { useLocation, useNavigate } from 'react-router'
 
 const NotesPage = () => {
     const [memos, setMemos] = useState([])
     const [modal, setModal] = useState(null) // 'new' || 'view' || 'confirmDelete'
+    const navigate = useNavigate()
+    const location = useLocation()
 
     useEffect(() => {
       api.get('/memos')
       .then((res) => setMemos(res.data))
     }, [])
+
+    useEffect(() => {
+      const id = location.pathname.split('/memo/')[1]
+      if (id && memos.length > 0) {
+        const memo = memos.find(m => m.id === Number(id))
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (memo) setModal({ type: 'view', memo })
+      } else if (!id) {
+        setModal(null)
+      }
+    }, [location.pathname, memos])
   
-    const closeModal = () => setModal(null)
+    const closeModal = () => {
+      navigate(-1)
+      setModal(null)
+    }
+
+    const openMemo = (memo) => {
+      navigate(`/memo/${memo.id}`, { state: { backgroundLocation: location}})
+    }
   
     const deleteMemo = () => {
       setMemos(prev => prev.filter(m => m.id !== modal.memo.id))
@@ -25,7 +46,7 @@ const NotesPage = () => {
       <div className='memoContainer'>
         <button className='newMemoButton' onClick={() => setModal({ type: 'new' })}>+</button>
         {memos.map((memo) => (
-          <div key={memo.id} className='memoWrapper' onClick={() => setModal({ type: 'view', memo })}>
+          <div key={memo.id} className='memoWrapper' onClick={() => openMemo(memo)}>
             <div className='memo'>
               <h2 className='memoTitle'>{memo.title}</h2>
               <p className='memoBody'>{memo.body}</p>

@@ -17,6 +17,7 @@ function App() {
 
       <Routes>
         <Route path='/' element={<NotesPage />} />
+        <Route path='/memo/:id' element={<NotesPage />} />
         <Route path='/login' element={<AuthPage mode='login' />} />
         <Route path='/signup' element={<AuthPage mode='signup' />} />
       </Routes>
