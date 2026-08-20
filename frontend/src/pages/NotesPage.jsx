@@ -14,6 +14,9 @@ const NotesPage = () => {
   useEffect(() => {
     api.get('/memos')
       .then((res) => setMemos(res.data))
+      .catch(err => {
+        console.error('failed to retrieve memos:', err.response?.data)
+      })
   }, [])
 
   useEffect(() => {
@@ -42,6 +45,9 @@ const NotesPage = () => {
         console.log(res.data)
         setMemos(prev => [res.data, ...prev])
       })
+      .catch(err => {
+        console.error('failed to create memo:', err.response?.data)
+      })
   }
 
   const updateMemo = (memo) => {
@@ -50,13 +56,19 @@ const NotesPage = () => {
         setMemos(prev => prev.map(m => m.id === res.data.id ? res.data : m))
         setModal({ type: 'view', memo: res.data })
       })
+      .catch(err => {
+        console.error('failed to update memo:', err.response?.data)
+      })
   }
 
   const deleteMemo = () => {
     api.delete(`/memos/${modal.memo.id}`)
-      .then(res => {
+      .then(() => {
         setMemos(prev => prev.filter(m => m.id !== modal.memo.id))
         closeModal()
+      })
+      .catch(err => {
+        console.error('failed to delete memo:', err.response?.data)
       })
   }
 
