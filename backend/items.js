@@ -1,4 +1,4 @@
-const items = [
+let items = [
   {
     id: 1,
     title: 'memo 1',

@@ -6,40 +6,59 @@ import api from '../api'
 import { useLocation, useNavigate } from 'react-router'
 
 const NotesPage = () => {
-    const [memos, setMemos] = useState([])
-    const [modal, setModal] = useState(null) // 'new' || 'view' || 'confirmDelete'
-    const navigate = useNavigate()
-    const location = useLocation()
+  const [memos, setMemos] = useState([])
+  const [modal, setModal] = useState(null) // 'new' || 'view' || 'confirmDelete'
+  const navigate = useNavigate()
+  const location = useLocation()
 
-    useEffect(() => {
-      api.get('/memos')
+  useEffect(() => {
+    api.get('/memos')
       .then((res) => setMemos(res.data))
-    }, [])
+  }, [])
 
-    useEffect(() => {
-      const id = location.pathname.split('/memo/')[1]
-      if (id && memos.length > 0) {
-        const memo = memos.find(m => m.id === Number(id))
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        if (memo) setModal({ type: 'view', memo })
-      } else if (!id) {
-        setModal(null)
-      }
-    }, [location.pathname, memos])
-  
-    const closeModal = () => {
-      navigate(-1)
+  useEffect(() => {
+    const id = location.pathname.split('/memo/')[1]
+    if (id && memos.length > 0) {
+      const memo = memos.find(m => m.id === Number(id))
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (memo) setModal({ type: 'view', memo })
+    } else if (!id) {
       setModal(null)
     }
+  }, [location.pathname, memos])
 
-    const openMemo = (memo) => {
-      navigate(`/memo/${memo.id}`, { state: { backgroundLocation: location}})
-    }
-  
-    const deleteMemo = () => {
-      setMemos(prev => prev.filter(m => m.id !== modal.memo.id))
-      closeModal()
-    }
+  const closeModal = () => {
+    navigate(-1)
+    setModal(null)
+  }
+
+  const openMemo = (memo) => {
+    navigate(`/memo/${memo.id}`, { state: { backgroundLocation: location } })
+  }
+
+  const createMemo = (memo) => {
+    api.post('/memos', memo)
+      .then(res => {
+        console.log(res.data)
+        setMemos(prev => [res.data, ...prev])
+      })
+  }
+
+  const updateMemo = (memo) => {
+    api.put(`/memos/${memo.id}`, memo)
+      .then(res => {
+        setMemos(prev => prev.map(m => m.id === res.data.id ? res.data : m))
+        setModal({ type: 'view', memo: res.data })
+      })
+  }
+
+  const deleteMemo = () => {
+    api.delete(`/memos/${modal.memo.id}`)
+      .then(res => {
+        setMemos(prev => prev.filter(m => m.id !== modal.memo.id))
+        closeModal()
+      })
+  }
 
   return (
     <>
@@ -58,11 +77,8 @@ const NotesPage = () => {
         isOpen={modal?.type === 'new' || modal?.type === 'edit'}
         onClose={closeModal}
         initialMemo={modal?.type === 'edit' ? modal.memo : null}
-        onAddMemo={(memo) => setMemos(prev => [memo, ...prev])}
-        onSave={(updatedMemo) => {
-          setMemos(prev => prev.map(m => m.id === updatedMemo.id ? updatedMemo : m))
-          setModal({ type: 'view', memo: updatedMemo })
-        }}
+        onAddMemo={(memo) => createMemo(memo)}
+        onSave={(updatedMemo) => updateMemo(updatedMemo)}
       />
       <Modal
         isOpen={modal?.type === 'view' || modal?.type === 'confirmDelete'}
