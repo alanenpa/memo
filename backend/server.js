@@ -1,5 +1,4 @@
 import express from "express"
-import items from "./items.js"
 
 const app = express()
 const PORT = 3000
@@ -12,36 +11,32 @@ const prisma = new PrismaClient({ adapter })
 
 app.use(express.json())
 
-let memos = items
-let idCounter = items.length + 1
-
-app.get('/api/memos', (req, res) => {
+app.get('/api/memos', async (req, res) => {
+  const memos = await prisma.memo.findMany()
   res.json(memos)
 })
 
-app.post('/api/memos', (req, res) => {
+app.post('/api/memos', async (req, res) => {
   const { title, body } = req.body
-  const memo = { id: idCounter, title, body}
-  memos.push(memo)
+  const memo = await prisma.memo.create({
+    data: { title, body }
+  })
   res.status(201).json(memo)
-  idCounter += 1
 })
 
-app.put('/api/memos/:id', (req, res) => {
-  const index = memos.findIndex(m => m.id === parseInt(req.params.id))
-  if (index === -1) return res.status(404).json({ error: 'Memo not found' })
-
+app.put('/api/memos/:id', async (req, res) => {
   const { title, body } = req.body
-  memos[index] = { ...memos[index], title, body }
-  res.json(memos[index]) 
+  const memo = await prisma.memo.update({
+    where: { id: parseInt(req.params.id)},
+    data: { title, body }
+  })
+  res.json(memo)
 })
 
-app.delete('/api/memos/:id', (req, res) => {
-  const index = memos.findIndex(m => m.id === parseInt(req.params.id))
-  console.log('here', index)
-  if (index === -1) return res.status(404).json({ error: 'Memo not found' })
-
-  memos.splice(index, 1)
+app.delete('/api/memos/:id', async (req, res) => {
+  await prisma.memo.delete({
+    where: { id: parseInt(req.params.id) }
+  })
   res.status(204).send()
 })
 
