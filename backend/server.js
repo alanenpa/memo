@@ -4,13 +4,13 @@ import items from "./items.js"
 const app = express()
 const PORT = 3000
 
+import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3"
+import { PrismaClient } from "@prisma/client"
+
+const adapter = new PrismaBetterSqlite3({ url: "file:./dev.db" })
+const prisma = new PrismaClient({ adapter })
+
 app.use(express.json())
-
-app.get('/api/', (req, res) => {
-  res.json({ message: 'hello world'})
-})
-
-// ENDPOINTS HERE
 
 let memos = items
 let idCounter = items.length + 1
