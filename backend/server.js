@@ -17,31 +17,46 @@ const prisma = new PrismaClient({ adapter })
 
 app.use(express.json())
 
-app.get('/api/memos', async (req, res) => {
-  const memos = await prisma.memo.findMany()
+const authenticate = (req, res, next) => {
+  const authHeader = req.headers['authorization']
+  const token = authHeader && authHeader.split(' ')[1]
+
+  if (!token) return res.status(401).json({ error: 'No token provided' })
+
+  jwt.verify(token, JWT_SECRET, (err, decoded) => {
+    if (err) return res.status(403).json({ error: 'Invalid token' })
+    req.userId = decoded.userId
+    next()
+  })
+}
+
+app.get('/api/memos', authenticate, async (req, res) => {
+  const memos = await prisma.memo.findMany({
+    where: { userId: req.userId }
+  })
   res.json(memos)
 })
 
-app.post('/api/memos', async (req, res) => {
+app.post('/api/memos', authenticate, async (req, res) => {
   const { title, body } = req.body
   const memo = await prisma.memo.create({
-    data: { title, body }
+    data: { title, body, userId: req.userId }
   })
   res.status(201).json(memo)
 })
 
-app.put('/api/memos/:id', async (req, res) => {
+app.put('/api/memos/:id', authenticate, async (req, res) => {
   const { title, body } = req.body
   const memo = await prisma.memo.update({
-    where: { id: parseInt(req.params.id)},
+    where: { id: parseInt(req.params.id), userId: req.userId },
     data: { title, body }
   })
   res.json(memo)
 })
 
-app.delete('/api/memos/:id', async (req, res) => {
+app.delete('/api/memos/:id', authenticate, async (req, res) => {
   await prisma.memo.delete({
-    where: { id: parseInt(req.params.id) }
+    where: { id: parseInt(req.params.id), userId: req.userId }
   })
   res.status(204).send()
 })
@@ -58,12 +73,12 @@ app.post('/api/auth/register', async (req, res) => {
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body
   const user = await prisma.user.findUnique({ where: { email }})
-
-  if (!user) return res.status(401).json({ error: 'user not found' })
   
+  if (!user) return res.status(401).json({ error: 'user not found' })
+    
   const match = await bcrypt.compare(password, user.password)
   if (!match) return res.status(401).json({ error: 'invalid credentials' })
-
+    
   const token = jwt.sign({ userId: user.id }, JWT_SECRET)
   res.json({ token })  
 })
