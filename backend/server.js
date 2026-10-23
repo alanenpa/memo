@@ -32,7 +32,8 @@ const authenticate = (req, res, next) => {
 
 app.get('/api/memos', authenticate, async (req, res) => {
   const memos = await prisma.memo.findMany({
-    where: { userId: req.userId }
+    where: { userId: req.userId },
+    orderBy: { updatedAt: 'desc' }
   })
   res.json(memos)
 })

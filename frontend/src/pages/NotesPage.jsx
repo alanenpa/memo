@@ -42,7 +42,7 @@ const NotesPage = () => {
   const createMemo = (memo) => {
     api.post('/memos', memo)
       .then(res => {
-        setMemos(prev => [res.data, ...prev])
+        setMemos(prev => [res.data, ...prev].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)))
       })
       .catch(err => {
         console.error('failed to create memo:', err.response?.data)
@@ -52,7 +52,10 @@ const NotesPage = () => {
   const updateMemo = (memo) => {
     api.put(`/memos/${memo.id}`, memo)
       .then(res => {
-        setMemos(prev => prev.map(m => m.id === res.data.id ? res.data : m))
+        setMemos(prev => {
+          const updated = prev.map(m => m.id === res.data.id ? res.data : m)
+          return updated.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+        })
         setModal({ type: 'view', memo: res.data })
       })
       .catch(err => {
