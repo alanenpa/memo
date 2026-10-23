@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import './AuthPage.css'
 import { Link } from 'react-router'
+import api from '../api'
 
 const AuthForm = ({ mode }) => {
   const isSignup = mode === 'signup'
 
-  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
 
     if (isSignup && password !== password2) {
@@ -18,10 +19,17 @@ const AuthForm = ({ mode }) => {
       return
     }
 
-    console.log(username, password)
+    try {
+      const endpoint = isSignup ? 'auth/register' : 'auth/login'
+      const res = await api.post(endpoint, { email, password })
+      localStorage.setItem('token', res.data.token)
+    } catch (err) {
+      alert(err.response?.data?.error || 'something went wrong')
+    }
 
-    setUsername('')
+    setEmail('')
     setPassword('')
+    setPassword2('')
   }
 
   return (
@@ -32,10 +40,10 @@ const AuthForm = ({ mode }) => {
         </h2>
 
         <div>
-          <label>username</label>
+          <label>email</label>
           <input
-            value={username}
-            onChange={e => setUsername(e.target.value)}>
+            value={email}
+            onChange={e => setEmail(e.target.value)}>
           </input>
         </div>
 

@@ -67,7 +67,8 @@ app.post('/api/auth/register', async (req, res) => {
   const user = await prisma.user.create({
     data: { email, password: hashed }
   })
-  res.status(201).json({ id: user.id, email: user.email })
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' })
+  res.status(201).json({ token })
 })
 
 app.post('/api/auth/login', async (req, res) => {

@@ -42,7 +42,6 @@ const NotesPage = () => {
   const createMemo = (memo) => {
     api.post('/memos', memo)
       .then(res => {
-        console.log(res.data)
         setMemos(prev => [res.data, ...prev])
       })
       .catch(err => {
