@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import './AuthPage.css'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import api from '../api'
 
-const AuthForm = ({ mode }) => {
+const AuthForm = ({ mode, handleToken }) => {
   const isSignup = mode === 'signup'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
+
+  const navigate = useNavigate()
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -22,7 +24,8 @@ const AuthForm = ({ mode }) => {
     try {
       const endpoint = isSignup ? 'auth/register' : 'auth/login'
       const res = await api.post(endpoint, { email, password })
-      localStorage.setItem('token', res.data.token)
+      handleToken(res.data.token)
+      navigate('/')
     } catch (err) {
       alert(err.response?.data?.error || 'something went wrong')
     }

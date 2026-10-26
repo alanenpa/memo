@@ -5,19 +5,24 @@ import MemoFormModal from '../components/MemoFormModal'
 import api from '../api'
 import { useLocation, useNavigate } from 'react-router'
 
-const NotesPage = () => {
+const NotesPage = ({ token }) => {
   const [memos, setMemos] = useState([])
   const [modal, setModal] = useState(null) // 'new' || 'view' || 'confirmDelete'
   const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => {
-    api.get('/memos')
-      .then((res) => setMemos(res.data))
-      .catch(err => {
-        console.error('failed to retrieve memos:', err.response?.data)
-      })
-  }, [])
+    if (token) {
+      api
+        .get('/memos')
+        .then((res) => setMemos(res.data))
+        .catch((err) => {
+          console.error('failed to retrieve memos:', err.response?.data)
+        })
+    } else {
+      setMemos([])
+    }
+  }, [token])
 
   useEffect(() => {
     const id = location.pathname.split('/memo/')[1]
