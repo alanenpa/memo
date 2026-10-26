@@ -20,6 +20,7 @@ const NotesPage = ({ token }) => {
           console.error('failed to retrieve memos:', err.response?.data)
         })
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMemos([])
     }
   }, [token])
@@ -27,7 +28,7 @@ const NotesPage = ({ token }) => {
   useEffect(() => {
     const id = location.pathname.split('/memo/')[1]
     if (id && memos.length > 0) {
-      const memo = memos.find(m => m.id === Number(id))
+      const memo = memos.find((m) => m.id === Number(id))
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (memo) setModal({ type: 'view', memo })
     } else if (!id) {
@@ -45,49 +46,67 @@ const NotesPage = ({ token }) => {
   }
 
   const createMemo = (memo) => {
-    api.post('/memos', memo)
-      .then(res => {
-        setMemos(prev => [res.data, ...prev].sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)))
+    api
+      .post('/memos', memo)
+      .then((res) => {
+        setMemos((prev) =>
+          [res.data, ...prev].sort(
+            (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+          )
+        )
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('failed to create memo:', err.response?.data)
       })
   }
 
   const updateMemo = (memo) => {
-    api.put(`/memos/${memo.id}`, memo)
-      .then(res => {
-        setMemos(prev => {
-          const updated = prev.map(m => m.id === res.data.id ? res.data : m)
-          return updated.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+    api
+      .put(`/memos/${memo.id}`, memo)
+      .then((res) => {
+        setMemos((prev) => {
+          const updated = prev.map((m) => (m.id === res.data.id ? res.data : m))
+          return updated.sort(
+            (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
+          )
         })
         setModal({ type: 'view', memo: res.data })
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('failed to update memo:', err.response?.data)
       })
   }
 
   const deleteMemo = () => {
-    api.delete(`/memos/${modal.memo.id}`)
+    api
+      .delete(`/memos/${modal.memo.id}`)
       .then(() => {
-        setMemos(prev => prev.filter(m => m.id !== modal.memo.id))
+        setMemos((prev) => prev.filter((m) => m.id !== modal.memo.id))
         closeModal()
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('failed to delete memo:', err.response?.data)
       })
   }
 
   return (
     <>
-      <div className='memoContainer'>
-        <button className='newMemoButton' onClick={() => setModal({ type: 'new' })}>+</button>
+      <div className="memoContainer">
+        <button
+          className="newMemoButton"
+          onClick={() => setModal({ type: 'new' })}
+        >
+          +
+        </button>
         {memos.map((memo) => (
-          <div key={memo.id} className='memoWrapper' onClick={() => openMemo(memo)}>
-            <div className='memo'>
-              <h2 className='memoTitle'>{memo.title}</h2>
-              <p className='memoBody'>{memo.body}</p>
+          <div
+            key={memo.id}
+            className="memoWrapper"
+            onClick={() => openMemo(memo)}
+          >
+            <div className="memo">
+              <h2 className="memoTitle">{memo.title}</h2>
+              <p className="memoBody">{memo.body}</p>
             </div>
           </div>
         ))}
@@ -105,14 +124,20 @@ const NotesPage = ({ token }) => {
       >
         {modal?.type === 'view' && (
           <>
-            <h2 className='modalTitle'>{modal.memo.title}</h2>
-            <p className='modalBody'>{modal.memo.body}</p>
+            <h2 className="modalTitle">{modal.memo.title}</h2>
+            <p className="modalBody">{modal.memo.body}</p>
 
-            <div className='modalActions'>
-              <button onClick={() => setModal({ type: 'edit', memo: modal.memo })}>
+            <div className="modalActions">
+              <button
+                onClick={() => setModal({ type: 'edit', memo: modal.memo })}
+              >
                 edit
               </button>
-              <button onClick={() => setModal({ type: 'confirmDelete', memo: modal.memo })}>
+              <button
+                onClick={() =>
+                  setModal({ type: 'confirmDelete', memo: modal.memo })
+                }
+              >
                 delete
               </button>
             </div>
@@ -123,13 +148,13 @@ const NotesPage = ({ token }) => {
             <h2>Delete memo?</h2>
             <p>This action cannot be undone.</p>
 
-            <div className='modalActions'>
-              <button onClick={() => setModal({ type: 'view', memo: modal.memo })}>
+            <div className="modalActions">
+              <button
+                onClick={() => setModal({ type: 'view', memo: modal.memo })}
+              >
                 cancel
               </button>
-              <button onClick={deleteMemo}>
-                confirm delete
-              </button>
+              <button onClick={deleteMemo}>confirm delete</button>
             </div>
           </>
         )}

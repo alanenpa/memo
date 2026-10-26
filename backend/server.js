@@ -1,4 +1,4 @@
-import express from "express"
+import express from 'express'
 import 'dotenv/config'
 
 const app = express()
@@ -9,10 +9,10 @@ import bcrypt from 'bcrypt'
 
 const JWT_SECRET = process.env.JWT_SECRET
 
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3"
-import { PrismaClient } from "@prisma/client"
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
+import { PrismaClient } from '@prisma/client'
 
-const adapter = new PrismaBetterSqlite3({ url: "file:./dev.db" })
+const adapter = new PrismaBetterSqlite3({ url: 'file:./dev.db' })
 const prisma = new PrismaClient({ adapter })
 
 app.use(express.json())
@@ -33,7 +33,7 @@ const authenticate = (req, res, next) => {
 app.get('/api/memos', authenticate, async (req, res) => {
   const memos = await prisma.memo.findMany({
     where: { userId: req.userId },
-    orderBy: { updatedAt: 'desc' }
+    orderBy: { updatedAt: 'desc' },
   })
   res.json(memos)
 })
@@ -41,7 +41,7 @@ app.get('/api/memos', authenticate, async (req, res) => {
 app.post('/api/memos', authenticate, async (req, res) => {
   const { title, body } = req.body
   const memo = await prisma.memo.create({
-    data: { title, body, userId: req.userId }
+    data: { title, body, userId: req.userId },
   })
   res.status(201).json(memo)
 })
@@ -50,14 +50,14 @@ app.put('/api/memos/:id', authenticate, async (req, res) => {
   const { title, body } = req.body
   const memo = await prisma.memo.update({
     where: { id: parseInt(req.params.id), userId: req.userId },
-    data: { title, body }
+    data: { title, body },
   })
   res.json(memo)
 })
 
 app.delete('/api/memos/:id', authenticate, async (req, res) => {
   await prisma.memo.delete({
-    where: { id: parseInt(req.params.id), userId: req.userId }
+    where: { id: parseInt(req.params.id), userId: req.userId },
   })
   res.status(204).send()
 })
@@ -66,7 +66,7 @@ app.post('/api/auth/register', async (req, res) => {
   const { email, password } = req.body
   const hashed = await bcrypt.hash(password, 10)
   const user = await prisma.user.create({
-    data: { email, password: hashed }
+    data: { email, password: hashed },
   })
   const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' })
   res.status(201).json({ token })
@@ -74,15 +74,15 @@ app.post('/api/auth/register', async (req, res) => {
 
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body
-  const user = await prisma.user.findUnique({ where: { email }})
-  
+  const user = await prisma.user.findUnique({ where: { email } })
+
   if (!user) return res.status(401).json({ error: 'user not found' })
-    
+
   const match = await bcrypt.compare(password, user.password)
   if (!match) return res.status(401).json({ error: 'invalid credentials' })
-    
+
   const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' })
-  res.json({ token })  
+  res.json({ token })
 })
 
 app.listen(PORT, () => {

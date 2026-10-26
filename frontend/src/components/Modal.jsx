@@ -6,7 +6,8 @@ const Modal = ({ isOpen, onClose, children }) => {
   useEffect(() => {
     if (!isOpen) return
 
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth
 
     document.body.style.overflow = 'hidden'
     document.body.style.paddingRight = `${scrollbarWidth}px`
@@ -20,9 +21,11 @@ const Modal = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null
 
   return createPortal(
-    <div className='modalBackground' onClick={onClose}>
-      <div className='modalContent' onClick={(e) => e.stopPropagation()}>
-        <button className='modalCloseButton' onClick={onClose}>×</button>
+    <div className="modalBackground" onClick={onClose}>
+      <div className="modalContent" onClick={(e) => e.stopPropagation()}>
+        <button className="modalCloseButton" onClick={onClose}>
+          ×
+        </button>
         {children}
       </div>
     </div>,

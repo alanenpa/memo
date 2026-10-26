@@ -33,7 +33,7 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
       const newItem = {
         id: Math.floor(Math.random() * 1000),
         title: title,
-        body: body
+        body: body,
       }
       onAddMemo(newItem)
       handleClose()
@@ -41,30 +41,27 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
   }
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={handleClose}
-    >
-      <form className='memoForm' onSubmit={handleSubmit}>
+    <Modal isOpen={isOpen} onClose={handleClose}>
+      <form className="memoForm" onSubmit={handleSubmit}>
         <div>
-          <p className='memoFormHeader'>Title</p>
+          <p className="memoFormHeader">Title</p>
           <TextareaAutosize
-            className='memoFormTextarea title'
+            className="memoFormTextarea title"
             rows={1}
             value={title}
-            onChange={e => setTitle(e.target.value)}
+            onChange={(e) => setTitle(e.target.value)}
           />
         </div>
         <div>
-          <p className='memoFormHeader'>Body</p>
+          <p className="memoFormHeader">Body</p>
           <TextareaAutosize
-            className='memoFormTextarea'
+            className="memoFormTextarea"
             rows={1}
             value={body}
-            onChange={e => setBody(e.target.value)}
+            onChange={(e) => setBody(e.target.value)}
           />
         </div>
-        <button type='submit'>{initialMemo ? 'save' : 'submit'}</button>
+        <button type="submit">{initialMemo ? 'save' : 'submit'}</button>
       </form>
     </Modal>
   )

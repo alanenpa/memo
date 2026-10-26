@@ -16,7 +16,7 @@ const AuthForm = ({ mode, handleToken }) => {
     e.preventDefault()
 
     if (isSignup && password !== password2) {
-      alert('Passwords don\'t match')
+      alert("Passwords don't match")
       setPassword2('')
       return
     }
@@ -36,8 +36,8 @@ const AuthForm = ({ mode, handleToken }) => {
   }
 
   return (
-    <div className='authFormContainer'>
-      <form className='authForm' onSubmit={handleLogin}>
+    <div className="authFormContainer">
+      <form className="authForm" onSubmit={handleLogin}>
         <h2 style={{ textAlign: 'center' }}>
           {isSignup ? 'sign up' : 'login'}
         </h2>
@@ -46,37 +46,38 @@ const AuthForm = ({ mode, handleToken }) => {
           <label>email</label>
           <input
             value={email}
-            onChange={e => setEmail(e.target.value)}>
-          </input>
+            onChange={(e) => setEmail(e.target.value)}
+          ></input>
         </div>
 
-        <div className='passwordInputs'>
+        <div className="passwordInputs">
           <div>
             <label>password</label>
             <input
-              type='password'
+              type="password"
               value={password}
-              onChange={e => setPassword(e.target.value)}>
-            </input>
+              onChange={(e) => setPassword(e.target.value)}
+            ></input>
           </div>
-          {isSignup &&
+          {isSignup && (
             <div>
               <label>repeat password</label>
               <input
-                type='password'
+                type="password"
                 value={password2}
-                onChange={e => setPassword2(e.target.value)}>
-              </input>
-            </div>}
+                onChange={(e) => setPassword2(e.target.value)}
+              ></input>
+            </div>
+          )}
         </div>
 
-        <button type='submit'>
-          {isSignup ? 'sign up' : 'login'}
-        </button>
+        <button type="submit">{isSignup ? 'sign up' : 'login'}</button>
       </form>
-      {!isSignup && <p style={{ textAlign: 'center' }}>
-        don't have an account? <Link to='/signup'>sign up here</Link>
-      </p>}
+      {!isSignup && (
+        <p style={{ textAlign: 'center' }}>
+          don't have an account? <Link to="/signup">sign up here</Link>
+        </p>
+      )}
     </div>
   )
 }
