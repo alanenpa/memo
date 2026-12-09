@@ -6,21 +6,3 @@
 body {
   margin: 0;
 }
-
-.navbar {
-  border-bottom: 1px solid;
-  border-color: black;
-  display: flex;
-  place-items: center;
-  gap: 25px;
-  padding: 3vh;
-  padding-left: 5vh;
-  height: 6vh;
-  font-size: 1.2rem;
-
-  & .navlink {
-    all: unset;
-    cursor: pointer;
-    color: whitesmoke;
-  }
-}

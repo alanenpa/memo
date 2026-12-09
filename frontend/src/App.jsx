@@ -3,6 +3,7 @@ import NotesPage from './pages/NotesPage'
 import AuthPage from './pages/AuthPage'
 import './App.css'
 import { useState } from 'react'
+import Navbar from './components/Navbar'
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'))
@@ -18,21 +19,7 @@ function App() {
 
   return (
     <>
-      <nav className="navbar">
-        <Link to="/" className="navlink" style={{ color: 'white' }}>
-          <b>memo</b>
-        </Link>
-        {token ? (
-          <button className="navlink" onClick={() => handleToken(null)}>
-            <b>log out</b>
-          </button>
-        ) : (
-          <Link to="/login" className="navlink">
-            <b>login</b>
-          </Link>
-        )}
-      </nav>
-
+      <Navbar token={token} handleToken={handleToken} />
       <Routes>
         <Route path="/" element={<NotesPage token={token} />} />
         <Route path="/memo/:id" element={<NotesPage token={token} />} />
