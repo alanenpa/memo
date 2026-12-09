@@ -24,7 +24,7 @@ const authenticate = (req, res, next) => {
   if (!token) return res.status(401).json({ error: 'No token provided' })
 
   jwt.verify(token, JWT_SECRET, (err, decoded) => {
-    if (err) return res.status(403).json({ error: 'Invalid token' })
+    if (err) return res.status(401).json({ error: 'Invalid or expired token' })
     req.userId = decoded.userId
     next()
   })
@@ -83,6 +83,20 @@ app.post('/api/auth/login', async (req, res) => {
 
   const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' })
   res.json({ token })
+})
+
+app.use((err, req, res, next) => {
+  if (err.code === 'P2025') return res.status(404).json({ error: 'Not found' })
+  if (err.code === 'P2002')
+    return res.status(409).json({ error: 'Already exists' })
+  console.error(err)
+  res.status(500).json({
+    error: 'Server error',
+    ...(process.env.NODE_ENV !== 'production' && {
+      detail: err.message,
+      stack: err.stack,
+    }),
+  })
 })
 
 app.listen(PORT, () => {

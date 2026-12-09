@@ -37,8 +37,8 @@ const NotesPage = ({ token }) => {
   }, [location.pathname, memos])
 
   const closeModal = () => {
-    navigate(-1)
     setModal(null)
+    navigate('/', { replace: true })
   }
 
   const openMemo = (memo) => {
