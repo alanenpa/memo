@@ -3,7 +3,7 @@ import './NotesPage.css'
 import Modal from '../components/Modal'
 import MemoFormModal from '../components/MemoFormModal'
 import api from '../api'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 
 const NotesPage = ({ token }) => {
   const [memos, setMemos] = useState([])
@@ -92,12 +92,22 @@ const NotesPage = ({ token }) => {
   return (
     <>
       <div className="memoContainer">
-        <button
-          className="newMemoButton"
-          onClick={() => setModal({ type: 'new' })}
-        >
-          +
-        </button>
+        {token ? (
+          <button
+            className="newMemoButton"
+            onClick={() => setModal({ type: 'new' })}
+          >
+            +
+          </button>
+        ) : (
+          <p>
+            Please{' '}
+            <Link to="/login">
+              <b>log in</b>
+            </Link>{' '}
+            to use memo
+          </p>
+        )}
         {memos.map((memo) => (
           <div
             key={memo.id}
