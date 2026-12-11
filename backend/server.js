@@ -49,7 +49,7 @@ app.post('/api/memos', authenticate, async (req, res) => {
 app.put('/api/memos/:id', authenticate, async (req, res) => {
   const { title, body } = req.body
   const memo = await prisma.memo.update({
-    where: { id: parseInt(req.params.id), userId: req.userId },
+    where: { id: req.params.id, userId: req.userId },
     data: { title, body },
   })
   res.json(memo)
@@ -57,7 +57,7 @@ app.put('/api/memos/:id', authenticate, async (req, res) => {
 
 app.delete('/api/memos/:id', authenticate, async (req, res) => {
   await prisma.memo.delete({
-    where: { id: parseInt(req.params.id), userId: req.userId },
+    where: { id: req.params.id, userId: req.userId },
   })
   res.status(204).send()
 })
@@ -87,6 +87,7 @@ app.post('/api/auth/login', async (req, res) => {
 
 app.use((err, req, res, next) => {
   if (err.code === 'P2025') return res.status(404).json({ error: 'Not found' })
+  if (err.code === 'P2023') return res.status(404).json({ error: 'Not found' })
   if (err.code === 'P2002')
     return res.status(409).json({ error: 'Already exists' })
   console.error(err)

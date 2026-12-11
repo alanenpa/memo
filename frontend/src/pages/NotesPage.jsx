@@ -28,7 +28,7 @@ const NotesPage = ({ token }) => {
   useEffect(() => {
     const id = location.pathname.split('/memo/')[1]
     if (id && memos.length > 0) {
-      const memo = memos.find((m) => m.id === Number(id))
+      const memo = memos.find((m) => m.id === id)
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (memo) setModal({ type: 'view', memo })
     } else if (!id) {
