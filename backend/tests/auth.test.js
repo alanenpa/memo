@@ -63,4 +63,12 @@ describe('authenticate middleware', () => {
       .set('Authorization', `Bearer ${expired}`)
     expect(res.status).toBe(401)
   })
+
+  it('returns 401 for a token signed with a different secret', async () => {
+    const forged = jwt.sign({ userId: 'x' }, 'some-other-secret')
+    const res = await request(app)
+      .get('/api/memos')
+      .set('Authorization', `Bearer ${forged}`)
+    expect(res.status).toBe(401)
+  })
 })
