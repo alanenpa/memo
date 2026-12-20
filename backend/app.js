@@ -78,7 +78,8 @@ app.post('/api/auth/login', async (req, res) => {
 
 app.use((err, req, res, next) => {
   if (err.code === 'P2025') return res.status(404).json({ error: 'Not found' })
-  if (err.code === 'P2023') return res.status(404).json({ error: 'Not found' })
+  if (err.code === 'P2023' || err.code === 'P2007')
+    return res.status(404).json({ error: 'Not found' })
   if (err.code === 'P2002')
     return res.status(409).json({ error: 'Already exists' })
   console.error(err)
