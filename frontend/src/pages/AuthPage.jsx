@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import './AuthPage.css'
 import { Link, useNavigate } from 'react-router'
 import api from '../api'
@@ -11,6 +11,7 @@ const AuthForm = ({ mode, handleToken }) => {
   const [password2, setPassword2] = useState('')
 
   const navigate = useNavigate()
+  const id = useId()
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -43,8 +44,9 @@ const AuthForm = ({ mode, handleToken }) => {
         </h2>
 
         <div>
-          <label>email</label>
+          <label htmlFor={`${id}-email`}>email</label>
           <input
+            id={`${id}-email`}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           ></input>
@@ -52,8 +54,9 @@ const AuthForm = ({ mode, handleToken }) => {
 
         <div className="passwordInputs">
           <div>
-            <label>password</label>
+            <label htmlFor={`${id}-password`}>password</label>
             <input
+              id={`${id}-password`}
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -61,8 +64,9 @@ const AuthForm = ({ mode, handleToken }) => {
           </div>
           {isSignup && (
             <div>
-              <label>repeat password</label>
+              <label htmlFor={`${id}-password2`}>repeat password</label>
               <input
+                id={`${id}-password2`}
                 type="password"
                 value={password2}
                 onChange={(e) => setPassword2(e.target.value)}
