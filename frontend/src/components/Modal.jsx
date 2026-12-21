@@ -21,9 +21,18 @@ const Modal = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null
 
   return createPortal(
-    <div className="modalBackground" onClick={onClose}>
+    <div
+      className="modalBackground"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
       <div className="modalContent" onClick={(e) => e.stopPropagation()}>
-        <button className="modalCloseButton" onClick={onClose}>
+        <button
+          className="modalCloseButton"
+          aria-label="close"
+          onClick={onClose}
+        >
           ×
         </button>
         {children}

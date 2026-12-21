@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useId } from 'react'
 import './MemoFormModal.css'
 import Modal from './Modal'
 import TextareaAutosize from 'react-textarea-autosize'
@@ -6,6 +6,7 @@ import TextareaAutosize from 'react-textarea-autosize'
 const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
+  const id = useId()
 
   useEffect(() => {
     if (initialMemo) {
@@ -44,18 +45,24 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
     <Modal isOpen={isOpen} onClose={handleClose}>
       <form className="memoForm" onSubmit={handleSubmit}>
         <div>
-          <p className="memoFormHeader">Title</p>
+          <label className="memoFormHeader" htmlFor={`${id}-title`}>
+            Title
+          </label>
           <TextareaAutosize
             className="memoFormTextarea title"
+            id={`${id}-title`}
             rows={1}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
         </div>
         <div>
-          <p className="memoFormHeader">Body</p>
+          <label className="memoFormHeader" htmlFor={`${id}-body`}>
+            Body
+          </label>
           <TextareaAutosize
             className="memoFormTextarea"
+            id={`${id}-body`}
             rows={1}
             value={body}
             onChange={(e) => setBody(e.target.value)}
