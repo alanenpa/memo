@@ -12,5 +12,6 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{js,jsx}'],
     setupFiles: ['./src/tests/setup.js'],
+    restoreMocks: true, // undo every vi.spyOn after each test
   },
 })

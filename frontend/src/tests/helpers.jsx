@@ -9,6 +9,7 @@ import {
 import { http, HttpResponse } from 'msw'
 import { server } from './server.js'
 import NotesPage from '../pages/NotesPage.jsx'
+import App from '../App.jsx'
 
 export const memoA = {
   id: 'a1',
@@ -47,6 +48,15 @@ export function renderNotes({ route = '/', token = 'test-token' } = {}) {
       </Routes>
       <LocationDisplay />
       <TestBackButton />
+    </MemoryRouter>
+  )
+}
+
+export function renderApp({ route = '/' } = {}) {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <App />
+      <LocationDisplay />
     </MemoryRouter>
   )
 }
