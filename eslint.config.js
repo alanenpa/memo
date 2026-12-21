@@ -39,5 +39,13 @@ export default defineConfig([
     },
   },
 
+  // frontend tests: helpers export more than components
+  {
+    files: ['frontend/src/tests/**', 'frontend/src/**/*.test.{js,jsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+
   prettier, // keep last
 ])
