@@ -6,7 +6,14 @@ import prettier from 'eslint-config-prettier'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['**/dist', '**/build', '**/coverage', '**/node_modules']),
+  globalIgnores([
+    '**/dist',
+    '**/build',
+    '**/coverage',
+    '**/node_modules',
+    '**/playwright-report',
+    '**/test-results',
+  ]),
 
   // both frontend and backend
   {
@@ -45,6 +52,12 @@ export default defineConfig([
     rules: {
       'react-refresh/only-export-components': 'off',
     },
+  },
+
+  // e2e: Node, plus browser globals inside page.evaluate / addInitScript callbacks
+  {
+    files: ['e2e/**/*.js', 'playwright.config.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 
   prettier, // keep last
