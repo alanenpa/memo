@@ -27,13 +27,12 @@ const AuthForm = ({ mode, handleToken }) => {
       const res = await api.post(endpoint, { email, password })
       handleToken(res.data.token)
       navigate('/')
+      setEmail('')
+      setPassword('')
+      setPassword2('')
     } catch (err) {
       alert(err.response?.data?.error || 'something went wrong')
     }
-
-    setEmail('')
-    setPassword('')
-    setPassword2('')
   }
 
   return (
