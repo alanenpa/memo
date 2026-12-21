@@ -159,3 +159,22 @@ describe('logging out', () => {
     expect(screen.getByRole('link', { name: 'login' })).toBeInTheDocument()
   })
 })
+
+describe('expired session', () => {
+  it('logs the user out when the API rejects the token', async () => {
+    localStorage.setItem('token', 'expired-token') // the app starts out logged in
+    server.use(
+      http.get('*/api/memos', () =>
+        HttpResponse.json(
+          { error: 'Invalid or expired token' },
+          { status: 401 }
+        )
+      )
+    )
+    renderApp()
+
+    expect(await screen.findByText(/to use memo/i)).toBeInTheDocument()
+    expect(localStorage.getItem('token')).toBeNull()
+    expect(screen.getByRole('link', { name: 'login' })).toBeInTheDocument()
+  })
+})
