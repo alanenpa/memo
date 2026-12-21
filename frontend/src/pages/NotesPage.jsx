@@ -32,7 +32,7 @@ const NotesPage = ({ token }) => {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (memo) setModal({ type: 'view', memo })
     } else if (!id) {
-      setModal(null)
+      setModal((prev) => (prev?.type === 'new' ? prev : null))
     }
   }, [location.pathname, memos])
 
