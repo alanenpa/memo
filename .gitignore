@@ -1,0 +1,14 @@
+# backend
+api.http
+.env.test
+
+
+# frontend
+
+
+# general
+node_modules
+.DS_Store
+.env
+playwright-report/
+test-results/
