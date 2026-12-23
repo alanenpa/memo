@@ -54,6 +54,7 @@ const NotesPage = ({ token }) => {
             (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)
           )
         )
+        closeModal()
       })
       .catch((err) => {
         console.error('failed to create memo:', err.response?.data)

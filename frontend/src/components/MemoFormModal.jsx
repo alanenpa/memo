@@ -37,7 +37,6 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
         body: body,
       }
       onAddMemo(newItem)
-      handleClose()
     }
   }
 

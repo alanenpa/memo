@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
@@ -174,5 +174,26 @@ describe('create, edit, delete', () => {
     expect(screen.getByText('Ideas')).toBeInTheDocument() // the other memo is untouched
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(currentPath()).toBe('/')
+  })
+
+  it('keeps the form and its contents when saving fails', async () => {
+    mockMemoList([])
+    server.use(http.post('*/api/memos', () => HttpResponse.error()))
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const user = userEvent.setup()
+    renderNotes()
+
+    await user.click(screen.getByRole('button', { name: '+' }))
+    await user.type(screen.getByLabelText('Title'), 'New title')
+    await user.type(screen.getByLabelText('Body'), 'New body')
+    await user.click(screen.getByRole('button', { name: 'submit' }))
+
+    // wait until the failure has actually been handled, then check the form survived
+    await waitFor(() =>
+      expect(errorSpy).toHaveBeenCalledWith('failed to create memo:', undefined)
+    )
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByLabelText('Title')).toHaveValue('New title')
+    expect(screen.getByLabelText('Body')).toHaveValue('New body')
   })
 })
