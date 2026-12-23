@@ -19,12 +19,6 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
     }
   }, [initialMemo, isOpen])
 
-  const handleClose = () => {
-    setTitle('')
-    setBody('')
-    onClose()
-  }
-
   const handleSubmit = (e) => {
     e.preventDefault()
 
@@ -41,7 +35,7 @@ const MemoFormModal = ({ isOpen, onClose, initialMemo, onAddMemo, onSave }) => {
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose}>
+    <Modal isOpen={isOpen} onClose={onClose}>
       <form className="memoForm" onSubmit={handleSubmit}>
         <div>
           <label className="memoFormHeader" htmlFor={`${id}-title`}>

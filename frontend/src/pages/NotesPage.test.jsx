@@ -196,4 +196,17 @@ describe('create, edit, delete', () => {
     expect(screen.getByLabelText('Title')).toHaveValue('New title')
     expect(screen.getByLabelText('Body')).toHaveValue('New body')
   })
+
+  it('discards unsaved text when the form is closed and reopened', async () => {
+    mockMemoList([])
+    const user = userEvent.setup()
+    renderNotes()
+
+    await user.click(screen.getByRole('button', { name: '+' }))
+    await user.type(screen.getByLabelText('Title'), 'draft')
+    await user.click(screen.getByRole('button', { name: 'close' }))
+    await user.click(screen.getByRole('button', { name: '+' }))
+
+    expect(screen.getByLabelText('Title')).toHaveValue('')
+  })
 })
