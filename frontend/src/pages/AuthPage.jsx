@@ -31,6 +31,7 @@ const AuthForm = ({ mode, handleToken }) => {
       setPassword('')
       setPassword2('')
     } catch (err) {
+      console.error('failed to login', err.response?.data)
       alert(err.response?.data?.error || 'something went wrong')
     }
   }

@@ -58,6 +58,7 @@ const NotesPage = ({ token }) => {
       })
       .catch((err) => {
         console.error('failed to create memo:', err.response?.data)
+        alert(err.response?.data?.error || 'Could not save memo')
       })
   }
 
