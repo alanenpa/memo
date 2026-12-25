@@ -76,7 +76,7 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
   const { email, password } = req.body
   const user = await prisma.user.findUnique({ where: { email } })
 
-  if (!user) return res.status(401).json({ error: 'user not found' })
+  if (!user) return res.status(401).json({ error: 'invalid credentials' })
 
   const match = await bcrypt.compare(password, user.password)
   if (!match) return res.status(401).json({ error: 'invalid credentials' })
