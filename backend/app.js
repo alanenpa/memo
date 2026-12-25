@@ -3,12 +3,14 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
+import helmet from 'helmet'
 import prisma from './prisma.js'
 import errorHandler from './middleware/errorHandler.js'
 
 const JWT_SECRET = process.env.JWT_SECRET
 
 const app = express()
+app.use(helmet())
 app.use(express.json())
 
 const authLimiter = rateLimit({
