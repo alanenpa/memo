@@ -8,6 +8,7 @@ import prisma from './prisma.js'
 import errorHandler from './middleware/errorHandler.js'
 
 const JWT_SECRET = process.env.JWT_SECRET
+if (!JWT_SECRET) throw new Error('JWT_SECRET is not set')
 
 const app = express()
 app.use(helmet())
