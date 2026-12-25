@@ -1,6 +1,7 @@
 import express from 'express'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
+import { rateLimit } from 'express-rate-limit'
 import prisma from './prisma.js'
 import errorHandler from './middleware/errorHandler.js'
 
@@ -8,6 +9,13 @@ const JWT_SECRET = process.env.JWT_SECRET
 
 const app = express()
 app.use(express.json())
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skip: () => process.env.NODE_ENV === 'test',
+  message: { error: 'Too many attempts. Try again in 15 minutes.' },
+})
 
 const authenticate = (req, res, next) => {
   const authHeader = req.headers['authorization']
@@ -54,7 +62,7 @@ app.delete('/api/memos/:id', authenticate, async (req, res) => {
   res.status(204).send()
 })
 
-app.post('/api/auth/register', async (req, res) => {
+app.post('/api/auth/register', authLimiter, async (req, res) => {
   const { email, password } = req.body
   const hashed = await bcrypt.hash(password, 10)
   const user = await prisma.user.create({
@@ -64,7 +72,7 @@ app.post('/api/auth/register', async (req, res) => {
   res.status(201).json({ token })
 })
 
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', authLimiter, async (req, res) => {
   const { email, password } = req.body
   const user = await prisma.user.findUnique({ where: { email } })
 
