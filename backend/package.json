@@ -31,7 +31,6 @@
   },
   "allowScripts": {
     "prisma@7.9.1": true,
-    "better-sqlite3@12.11.1": true,
     "@prisma/engines@7.9.1": true
   }
 }
