@@ -8,14 +8,14 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: action/checkout@v6
-      - uses: action/setup-node@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: '**/package-lock.json'
-        run: npm ci
-        run: npm ci --prefix backend
-        run: npm ci --prefix frontend
-        run: npx prettier --check .
-        run: npx eslint .
+      - run: npm ci
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - run: npx prettier --check .
+      - run: npx eslint .
