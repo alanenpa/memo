@@ -5,6 +5,8 @@ export default defineConfig({
   testDir: './e2e',
   globalSetup: './e2e/global-setup.js',
   fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'retain-on-failure',
